@@ -1,12 +1,29 @@
 import { roundToOneDecimal, getRandomRgbValue } from "./modules/utils.js";
 
-const gridSizeBtn = document.querySelector("button");
+const btnGroup = document.querySelector("#btnGroup");
 const container = document.querySelector(".container");
 
-const gridSize = 16;
+let gridSize = 16;
+let useBlack = false;
 createGrid(gridSize);
 
-gridSizeBtn.addEventListener("click", changeGridSize);
+btnGroup.addEventListener("click", (e) => {
+    let target = e.target;
+    switch (target.id) {
+        case "gridSizeBtn":
+            changeGridSize();
+            break;
+        case "gridClearBtn":
+            createGrid(gridSize);
+            break;
+        case "gridColorBtn":
+            useBlack = !useBlack;
+            useBlack
+                ? (target.textContent = "Use rainbow colors")
+                : (target.textContent = "Use only black");
+            break;
+    }
+});
 container.addEventListener("mouseenter", changeCellColor, true);
 
 function createGrid(gridSize) {
@@ -33,6 +50,7 @@ function changeGridSize() {
         newGridSize = prompt("Enter the new grid size: ", 0);
         if (newGridSize === null) return;
     } while (newGridSize < 1);
+    gridSize = newGridSize;
     createGrid(newGridSize);
 }
 
@@ -49,6 +67,8 @@ function changeCellColor(e) {
         target.style.backgroundColor =
             target.style.backgroundColor.slice(0, -4) + opacity + ")";
     } else {
-        target.style.backgroundColor = `rgba(${getRandomRgbValue()},${getRandomRgbValue()},${getRandomRgbValue()},${opacity})`;
+        useBlack
+            ? (target.style.backgroundColor = `rgba(0,0,0,${opacity})`)
+            : (target.style.backgroundColor = `rgba(${getRandomRgbValue()},${getRandomRgbValue()},${getRandomRgbValue()},${opacity})`);
     }
 }
