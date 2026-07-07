@@ -46,6 +46,9 @@ function changeCellColor(e) {
         opacity = Number(opacity);
         if (Number.isNaN(opacity)) return;
         if (opacity < 1) opacity = roundToOneDecimal(opacity + 0.1);
+        target.style.backgroundColor =
+            target.style.backgroundColor.slice(0, -4) + opacity + ")";
+    } else {
+        target.style.backgroundColor = `rgba(${getRandomRgbValue()},${getRandomRgbValue()},${getRandomRgbValue()},${opacity})`;
     }
-    target.style.backgroundColor = `rgba(${getRandomRgbValue()},${getRandomRgbValue()},${getRandomRgbValue()},${opacity})`;
 }
