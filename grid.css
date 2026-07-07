@@ -1,0 +1,17 @@
+.container {
+    border: 1px solid black;
+}
+
+.row {
+    display: flex;
+    flex-wrap: nowrap;
+}
+.col {
+    flex: 0 0 5px;
+    border: 1px solid lightgrey;
+    aspect-ratio: 1/1;
+}
+
+.col:hover {
+    background-color: red;
+}
