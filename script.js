@@ -1,4 +1,4 @@
-import { roundToOneDecimal } from "./modules/utils.js";
+import { roundToOneDecimal, getRandomRgbValue } from "./modules/utils.js";
 
 const gridSizeBtn = document.querySelector("button");
 const container = document.querySelector(".container");
@@ -47,5 +47,5 @@ function changeCellColor(e) {
         if (Number.isNaN(opacity)) return;
         if (opacity < 1) opacity = roundToOneDecimal(opacity + 0.1);
     }
-    target.style.backgroundColor = `rgba(0,0,0,${opacity})`;
+    target.style.backgroundColor = `rgba(${getRandomRgbValue()},${getRandomRgbValue()},${getRandomRgbValue()},${opacity})`;
 }
