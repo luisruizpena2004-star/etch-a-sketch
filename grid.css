@@ -13,7 +13,3 @@
     border: 1px solid lightgrey;
     aspect-ratio: 1/1;
 }
-
-.col:hover {
-    background-color: red;
-}

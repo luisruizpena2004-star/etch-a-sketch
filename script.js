@@ -1,10 +1,13 @@
+import { roundToOneDecimal } from "./modules/utils.js";
+
 const gridSizeBtn = document.querySelector("button");
 const container = document.querySelector(".container");
-let gridSize = 16;
 
+const gridSize = 16;
 createGrid(gridSize);
 
 gridSizeBtn.addEventListener("click", changeGridSize);
+container.addEventListener("mouseenter", changeCellColor, true);
 
 function createGrid(gridSize) {
     if (container.childNodes.length > 0) container.replaceChildren();
@@ -31,4 +34,18 @@ function changeGridSize() {
         if (newGridSize === null) return;
     } while (newGridSize < 1);
     createGrid(newGridSize);
+}
+
+function changeCellColor(e) {
+    let target = e.target;
+    if (target.className !== "col") return;
+
+    let opacity = 0.1;
+    if (target.style.backgroundColor) {
+        opacity = target.style.backgroundColor.slice(-4, -1);
+        opacity = Number(opacity);
+        if (Number.isNaN(opacity)) return;
+        if (opacity < 1) opacity = roundToOneDecimal(opacity + 0.1);
+    }
+    target.style.backgroundColor = `rgba(0,0,0,${opacity})`;
 }
